@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Post Your Skill – Saiket Systems SkillSwap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-color: #fff;
+      color: #222;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    header {
+      background-color: #0d6efd;
+      color: white;
+      padding: 1rem 0;
+    }
+    .nav-link {
+      color: white !important;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #ffc107 !important;
+    }
+    main {
+      padding: 3rem 0;
+      max-width: 900px;
+      margin: auto;
+    }
+    h1, h2 {
+      color: #0d6efd;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+    label {
+      font-weight: 600;
+    }
+    .btn-primary-custom {
+      background-color: #0d6efd;
+      border: none;
+      font-weight: 700;
+      padding: 0.75rem 2.5rem;
+      font-size: 1.1rem;
+      box-shadow: 0 5px 15px rgba(13, 110, 253, 0.4);
+      transition: background-color 0.3s ease;
+    }
+    .btn-primary-custom:hover {
+      background-color: #0b5ed7;
+    }
+    .about-section {
+      background-color: #f8f9fa;
+      padding: 2rem;
+      border-radius: 6px;
+      margin-top: 4rem;
+    }
+    footer {
+      background-color: #f8f9fa;
+      color: #6c757d;
+      padding: 1rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container d-flex justify-content-between align-items-center">
+      <h1 class="h3 mb-0">Saiket Systems</h1>
+      <nav>
+        <a href="index.html" class="nav-link d-inline-block mx-3">Home</a>
+        <a href="post.html" class="nav-link d-inline-block mx-3 active">Post Skill</a>
+        <a href="contact.html" class="nav-link d-inline-block mx-3">Contact</a>
+        <a href="about.html" class="nav-link d-inline-block mx-3">About Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="text-center mb-5">
+      <h1>Post Your Skill</h1>
+      <p class="lead">Share your talents with the community and start connecting with learners.</p>
+    </section>
+
+    <section>
+      <form id="postSkillForm" class="needs-validation" novalidate>
+        <div class="mb-4">
+          <label for="name" class="form-label">Your Full Name</label>
+          <input type="text" class="form-control" id="name" placeholder="Enter your full name" required />
+          <div class="invalid-feedback">Please enter your name.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="email" class="form-label">Email address</label>
+          <input type="email" class="form-control" id="email" placeholder="name@example.com" required />
+          <div class="invalid-feedback">Please enter a valid email address.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="skills" class="form-label">Skills You Want to Trade</label>
+          <textarea class="form-control" id="skills" rows="5" placeholder="Describe your skills or what you want to teach" required></textarea>
+          <div class="invalid-feedback">Please describe your skills.</div>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary-custom shadow px-5">Submit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="about-section mt-5">
+      <h2>About Saiket Systems SkillSwap</h2>
+      <p>
+        Saiket Systems SkillSwap is a community-driven platform designed to empower users to exchange skills directly and easily.
+        Whether you want to learn web development, music, languages, or any other talent, post your skills and connect with peers willing to share their expertise.
+      </p>
+      <p>
+        We focus on building a trustworthy, cash-free environment where learning and teaching happen naturally and effectively.
+        Join our platform to grow your network and develop new abilities — one skill swap at a time.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>© 2025 Saiket Systems. All rights reserved.</small>
+    </div>
+  </footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  (() => {
+    'use strict';
+
+    const form = document.querySelector('#postSkillForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const skillsInput = document.getElementById('skills');
+    const skillList = [];
+
+    const displaySkills = () => {
+      const displaySectionId = 'postedSkillsDisplay';
+      let displaySection = document.getElementById(displaySectionId);
+
+      if (!displaySection) {
+        displaySection = document.createElement('section');
+        displaySection.id = displaySectionId;
+        displaySection.className = 'mt-5';
+        form.parentNode.appendChild(displaySection);
+      }
+
+      displaySection.innerHTML = '<h2 class="mt-4">Recently Posted Skills</h2>';
+      
+      skillList.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'card my-3 shadow-sm border-primary';
+        card.innerHTML = `
+          <div class="card-body">
+            <h5 class="card-title">${item.name}</h5>
+            <h6 class="card-subtitle mb-2 text-muted">${item.email}</h6>
+            <p class="card-text">${item.skills}</p>
+          </div>
+        `;
+        displaySection.appendChild(card);
+      });
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        event.stopPropagation();
+      } else {
+        const skillData = {
+          name: nameInput.value.trim(),
+          email: emailInput.value.trim(),
+          skills: skillsInput.value.trim()
+        };
+
+        skillList.push(skillData);
+        displaySkills();
+
+        form.reset();
+        form.classList.remove('was-validated');
+      }
+
+      form.classList.add('was-validated');
+    });
+  })();
+</script>
+
+</body>
+</html>
